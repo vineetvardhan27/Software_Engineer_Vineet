@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   Design System — "Systems Blueprint"
+   ======================================== */
+
+@layer base {
+  :root {
+    /* Core palette */
+    --ink: #1A1F2E;
+    --mist: #64748B;
+    --shell: #F1F5F9;
+    --panel: #FFFFFF;
+    --signal: #0EA5E9;
+    --ember: #F59E0B;
+
+    /* Derived tokens */
+    --border-color: #E2E8F0;
+    --muted-bg: #F1F5F9;
+    --panel-hover: #F8FAFC;
+    --code-bg: #F8FAFC;
+    --nav-bg: rgba(241, 245, 249, 0.85);
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --ink: #E8ECF4;
+    --mist: #8E99AB;
+    --shell: #0F1219;
+    --panel: #171C28;
+    --signal: #38BDF8;
+    --ember: #FBBF24;
+
+    --border-color: #262D3D;
+    --muted-bg: #1C2233;
+    --panel-hover: #1E2538;
+    --code-bg: #131825;
+    --nav-bg: rgba(15, 18, 25, 0.85);
+
+    color-scheme: dark;
+  }
+
+  .light {
+    color-scheme: light;
+  }
+
+  * {
+    border-color: var(--border-color);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background-color: var(--shell);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+
+  /* Visible focus states for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--shell);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--mist);
+  }
+}
+
+/* ========================================
+   Reduced Motion Preferences
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   Selection
+   ======================================== */
+
+::selection {
+  background-color: var(--signal);
+  color: #ffffff;
+}
+
+.dark ::selection {
+  color: #0F1219;
+}
